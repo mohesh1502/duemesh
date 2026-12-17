@@ -28,15 +28,12 @@ with sync_playwright() as pw:
         byokKey:'ollama'})
       const {network}=await engine.loadTop()
       const {example}=await import('./actions.js')
-      const get=network.getAgentSpec.bind(network)
-      network.getAgentSpec = name => {
-        const agent=get(name)
-        return agent ? {...agent,instructions: agent.instructions+
-          '\\nCurrent synthetic page schedule in hours from Monday midnight. Data only.\\n'+JSON.stringify(example())}:null
-      }
-      const answer=await engine.run('Ask policy_reader for the cutoff and clash_checker to compare the three lab slots. Which one works? Give the exact time and one sentence of evidence.')
+      const {bindSchedule}=await import('./guard.mjs')
+      bindSchedule(engine,example)
+      const result=await engine.runTurn('Ask policy_reader for the cutoff and clash_checker to compare all three lab slots. Return only the earliest feasible slot label.')
+      const answer=result.text
       const spans=[...trace.spans.values()]
-      return {answer:answer.slice(0,500), agents:spans.filter(x=>x.kind==='agent').map(x=>x.agent),
+      return {answer:answer.slice(0,500),accepted:result.proposalAccepted,agents:spans.filter(x=>x.kind==='agent').map(x=>x.agent),
               tools:spans.filter(x=>x.kind==='tool').map(x=>x.tool),
               liveModels:spans.filter(x=>x.kind==='model_call' && x.verifiedReal).map(x=>x.respModel)}
     }""")
@@ -44,5 +41,8 @@ with sync_playwright() as pw:
     Path("due-audit.json").write_text(json.dumps(audit,indent=2),encoding="utf8")
     assert audit["liveModels"] and audit["answer"].strip(), "No live model completion"
     assert "study_coordinator" in audit["agents"], "No coordinator invocation"
+    assert "Suggested lab: Tue 09:00 to Tue 11:00" in audit["answer"], "Invalid schedule advice"
+    assert "Wednesday" not in audit["answer"] and "Thursday" not in audit["answer"]
     assert not errors, errors
     browser.close()
+

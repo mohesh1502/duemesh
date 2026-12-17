@@ -10,7 +10,7 @@ Run `node --test test.mjs` and `python -m http.server 8080 --bind 127.0.0.1`. Op
 
 The [manifest](agent-manifest.json) points to a [three-agent network](duemesh.network.json). A study coordinator delegates to a policy reader and a clash checker. The read-only actions in `actions.js` share current page state with the scheduling code. Cross-site peers are disabled. To test model inference, expand the assistant and configure your own supported provider on an isolated local copy. Use fictional prompts only. Your provider receives prompts and schedule data and may charge for use. Never put credentials in a URL or repository.
 
-The offline schedule, browser startup and example interactions have been exercised. Live model inference, cross-site interoperability and full conformance remain unverified. No university systems are connected.
+An isolated GitHub-hosted run used Qwen 2.5 1.5B through the browser runtime and reached both specialist agents. That run generated nonexistent sessions. In response, `guard.mjs` binds model proposals to explicit slot IDs, verifies them with the solver and renders only current timetable evidence. Invalid output is labeled and discarded. A schedule change during inference requires another check. The hosted browser test now verifies the final suggested time. Cross-site interoperability and full conformance remain unverified. No university systems are connected.
 
 ## Credits
 
