@@ -1,0 +1,90 @@
+{
+  "metadata": {
+    "name": "duemesh",
+    "description": "Check lab availability against the tutorial calendar and written deadline policy.",
+    "front_man": "study_coordinator",
+    "sample_queries": [
+      "Which lab can I attend, and why?",
+      "Does the lab end after the deadline?",
+      "Can you reserve a place for me?"
+    ]
+  },
+  "llm_config": {
+    "model_name": "gpt-4o-mini"
+  },
+  "max_execution_seconds": 60,
+  "instructions_prefix": "Use the synthetic course data only. Report sources by name. No changes, bookings or private data. Only the adviser can resolve missing policy.",
+  "tools": [
+    {
+      "name": "study_coordinator",
+      "function": {
+        "description": "Check lab availability against the tutorial calendar and written deadline policy.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "inquiry": {
+              "type": "string",
+              "description": "The question to check against the current timetable"
+            }
+          },
+          "required": [
+            "inquiry"
+          ]
+        }
+      },
+      "instructions": "For every scheduling question call both policy_reader and clash_checker. Reconcile their results. Cite the cutoff and explain each rejection. If policy is missing do not recommend any time. State that a feasible time is only a suggestion. Never grant extensions or make bookings.",
+      "tools": [
+        "policy_reader",
+        "clash_checker"
+      ]
+    },
+    {
+      "name": "policy_reader",
+      "function": {
+        "description": "Read the written syllabus, due time and grace period.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "inquiry": {
+              "type": "string",
+              "description": "The question to check against the current timetable"
+            }
+          },
+          "required": [
+            "inquiry"
+          ]
+        }
+      },
+      "instructions": "Use read_policy. If graceHours is absent or null, defer to the adviser. Otherwise explain the cutoff and distinguish grace from an individual extension.",
+      "tools": []
+    },
+    {
+      "name": "clash_checker",
+      "function": {
+        "description": "Check live examples against tutorial conflicts and lab duration.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "inquiry": {
+              "type": "string",
+              "description": "The question to check against the current timetable"
+            }
+          },
+          "required": [
+            "inquiry"
+          ]
+        }
+      },
+      "instructions": "Use compare_slots. Report choices and every rejection from evidence, in hours from Monday midnight, with no invented times. Defer when no policy exists.",
+      "tools": []
+    }
+  ],
+  "link_slots": [],
+  "link_labels": {},
+  "deployment": {
+    "mode": "static",
+    "link_persistence": "browser-local",
+    "external_mcp_transport": "direct-cors"
+  }
+}
+

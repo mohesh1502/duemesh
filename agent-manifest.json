@@ -1,0 +1,72 @@
+{
+  "brand": "DueMesh",
+  "networks": [
+    {
+      "name": "duemesh",
+      "front_man": "study_coordinator",
+      "hocon": "./duemesh.network.json",
+      "description": "Check lab availability against the tutorial calendar and written deadline policy.",
+      "tags": [
+        "deployed",
+        "nsdeploy"
+      ],
+      "sample_queries": [
+        "Which lab can I attend, and why?",
+        "Does the lab end after the deadline?",
+        "Can you reserve a place for me?"
+      ]
+    }
+  ],
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "llm_router": {
+    "base_url": "https://api.openai.com/v1",
+    "mock": false,
+    "byok_router": "https://api.openai.com/v1"
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./actions.js",
+    "agentTools": [
+      "read_policy",
+      "compare_slots"
+    ]
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "duemesh",
+    "front_man": "study_coordinator",
+    "available": false,
+    "reason": "Static browser deployment"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "duemesh",
+        "front_man": "study_coordinator",
+        "aliases": [
+          "duemesh",
+          "study_coordinator"
+        ],
+        "url": "duemesh"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  }
+}
+
