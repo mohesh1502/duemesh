@@ -54,3 +54,30 @@ jobs:
           path: |
             due-audit.json
             due-example.png
+  published:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Check out the organizer's published conformance suite
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: cognizant-ai-labs/agentic-web
+          ref: 0cd82ff6903be79df42efb6abe1b42741f71594b
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check the published DueMesh page and agent network
+        shell: bash
+        run: |
+          set -o pipefail
+          timeout 260s node conformance/check_site.mjs https://mohesh1502.github.io/duemesh/ | tee "$RUNNER_TEMP/public-conformance.txt"
+      - name: Keep the published site report
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: duemesh-public-conformance
+          path: ${{ runner.temp }}/public-conformance.txt
+          retention-days: 7
+          if-no-files-found: warn
