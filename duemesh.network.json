@@ -13,7 +13,7 @@
     "model_name": "gpt-4o-mini"
   },
   "max_execution_seconds": 60,
-  "instructions_prefix": "Use the synthetic course data only. Report sources by name. No changes, bookings or private data. Only the adviser can resolve missing policy.",
+  "instructions_prefix": "Use the synthetic course data only. Report sources by name. No changes, bookings or private data. Only the adviser can resolve missing policy. Website actions only read the current page. Call website_read_policy and website_compare_slots with the empty JSON object {}. Never pass course data, times, or overrides as tool arguments.",
   "tools": [
     {
       "name": "study_coordinator",
@@ -55,7 +55,7 @@
           ]
         }
       },
-      "instructions": "Use read_policy. If graceHours is absent or null, defer to the adviser. Otherwise explain the cutoff and distinguish grace from an individual extension.",
+      "instructions": "Call website_read_policy with {} only. If graceHours is absent or null, defer to the adviser. Otherwise explain the cutoff and distinguish grace from an individual extension.",
       "tools": []
     },
     {
@@ -75,7 +75,7 @@
           ]
         }
       },
-      "instructions": "Use compare_slots. Report choices and every rejection from evidence, in hours from Monday midnight, with no invented times. Defer when no policy exists.",
+      "instructions": "Call website_compare_slots with {} only. Report choices and every rejection from evidence, in hours from Monday midnight, with no invented times. Defer when no policy exists.",
       "tools": []
     }
   ],
@@ -87,4 +87,3 @@
     "external_mcp_transport": "direct-cors"
   }
 }
-

@@ -19,8 +19,9 @@ article select{display:block;width:100%;margin:5px 0}
 #result{padding:14px;border-radius:10px;color:#282269;background:#eeecff;font-size:16px;font-weight:600;min-height:64px}
 footer{padding:8px}a{color:#4637bc}
 details{border:1px solid #c6cde0;background:white;border-radius:12px;padding:14px;margin:8px auto}summary{font-weight:650;cursor:pointer}
-.panels{display:grid;grid-template-columns:1.4fr 1fr;min-height:510px}
-@media(max-width:760px){.split,.panels{grid-template-columns:1fr}main{padding:16px 12px}.trace>div{flex-wrap:wrap;gap:4px;padding:10px 0}}
+.panels{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);min-height:510px}
+.panels>*{min-width:0}#agent-app .ns-dev{max-height:720px}#agent-app .ns-header,#agent-app .ns-toolbar{flex-wrap:wrap}#agent-app .ns-breadcrumb{overflow-wrap:anywhere}#agent-app .ns-row{overflow-wrap:anywhere}
+@media(max-width:760px){.split,.panels{grid-template-columns:minmax(0,1fr)}main{padding:16px 12px}.trace>div{flex-wrap:wrap;gap:4px;padding:10px 0}}
 </style></head><body><main>
 <nav><strong>DueMesh</strong><small>ME 204 / EXAMPLE WEEK</small></nav>
 <h1>Can I still make the lab?</h1>

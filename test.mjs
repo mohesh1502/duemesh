@@ -44,3 +44,24 @@ test('bad intervals require review, adjacent intervals are allowed',()=>{
   assert.deepEqual(recommend(input).evidence.map(row=>row.reasons),
     [['Tutorial conflict'],[],['Outside the grace period']])
 })
+
+test('the earliest qualifying slot wins even when a later proposal is feasible',()=>{
+  const free={...input,advising:{...input.advising,busy:[]}}
+  assert.equal(review(free,'SLOT_2').accepted,false)
+  assert.match(review(free,'SLOT_2').text,/Suggested lab: Mon 14:00/)
+  assert.equal(review(free,'SLOT_1').accepted,true)
+})
+test('a valid NONE needs an empty feasible set',()=>{
+  assert.equal(review(input,'NONE').accepted,false)
+  assert.equal(review({...input,syllabus:{...input.syllabus,graceHours:0}},'NONE').accepted,true)
+})
+test('the cutoff includes a session ending exactly on time',()=>{
+  assert.deepEqual(recommend({...input,syllabus:{...input.syllabus,graceHours:11}}).choices,[[25,27]])
+})
+test('missing provenance forces review',()=>{
+  assert.equal(review({...input,lab:{...input.lab,source:''}},'SLOT_2').accepted,false)
+  assert.equal(recommend({...input,advising:null}).status,'manual review')
+})
+test('answers must match a complete label',()=>{
+  for(const text of ['SLOT_2.','SLOT_2\nSLOT_3',null,{}])assert.equal(review(input,text).accepted,false)
+})

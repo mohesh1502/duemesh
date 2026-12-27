@@ -15,7 +15,7 @@ export function review(input, proposal) {
     id:'SLOT_'+(i+1),start,end,reasons,when:clock(start)+' to '+clock(end)
   }))
   const valid=rows.filter(r=>!r.reasons.length).sort((a,b)=>a.start-b.start)
-  const chosen=valid.find(row=>row.id===code)
+  const chosen=valid[0]?.id===code ? valid[0] : undefined
   const accepted=Boolean(chosen)||(!valid.length&&code==='NONE')
   const match=chosen||valid[0]
   const lead=accepted?'Model proposal checked against the timetable.':'Unverified proposal discarded. Showing the timetable check.'

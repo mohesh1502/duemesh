@@ -12,7 +12,7 @@ export function example() {
 
 export function registerActions(actions) {
   const inputSchema={type:'object',properties:{},additionalProperties:false}
-  actions.register({name:'read_policy',description:'Read the selected grace policy in hours from Monday 00:00. Null means manual review.',effect:'read',inputSchema,execute:()=>example().syllabus})
-  actions.register({name:'compare_slots',description:'Compare current synthetic lab and tutorial times with the syllabus. No booking.',effect:'read',inputSchema,execute:()=>recommend(example())})
+  actions.register({name:'read_policy',description:'No arguments. Use {}. Read the selected grace policy in hours from Monday 00:00. Null means manual review.',effect:'read',inputSchema,execute:()=>example().syllabus})
+  actions.register({name:'compare_slots',description:'No arguments. Use {}. Compare current synthetic lab and tutorial times with the syllabus. No booking.',effect:'read',inputSchema,execute:()=>recommend(example())})
 }
 
